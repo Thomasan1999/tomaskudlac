@@ -45,7 +45,7 @@
         "eslint-plugin-vue": "10.13.0",
         "eslint-plugin-vuejs-accessibility": "2.6.3",
         "jsdom": "31.0.1",
-        "puppeteer": "25.18.1",
+        "puppeteer": "26.0.0",
         "tailwindcss": "4.3.5",
         "ts-essentials": "10.2.1",
         "typescript": "6.0.3",
