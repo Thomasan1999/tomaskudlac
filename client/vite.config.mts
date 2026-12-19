@@ -2,7 +2,6 @@ import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 import * as path from 'path';
 import { VitePWA } from 'vite-plugin-pwa';
-import { createHtmlPlugin } from 'vite-plugin-html';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -11,7 +10,6 @@ export default defineConfig({
     },
     plugins: [
         vue(),
-        createHtmlPlugin(),
         VitePWA({
             manifest: false,
         }),

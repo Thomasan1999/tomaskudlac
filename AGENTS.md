@@ -62,6 +62,9 @@ For documentation-only or workflow-only changes, run only the relevant checks.
 
 After Vitest dependency updates, run `npm run test:coverage` after `npm ci`:
 unit tests alone do not verify that the hoisted Vitest can resolve its coverage plugin.
+After changing npm overrides, run `npm ci`, check overridden packages with
+`npm ls <package> --all`, and run `npm audit`. A lockfile-only install can retain
+stale entries, and an audit can pass when an expected package is missing.
 
 ## Git Notes
 
