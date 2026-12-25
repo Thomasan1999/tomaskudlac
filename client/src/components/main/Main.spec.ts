@@ -49,6 +49,16 @@ describe('Main', () => {
 
             expect(order).toBe(mainSectionIndex);
         });
+        wrapper.unmount();
+    });
+
+    it('releases section references on unmount', () => {
+        const wrapper = createWrapper();
+        const { sectionElements } = wrapper.vm as unknown as { sectionElements: Map<string, HTMLElement> };
+
+        expect(sectionElements.size).toBe(Object.keys(mainSections).length);
+        wrapper.unmount();
+        expect(sectionElements.size).toBe(0);
     });
 
     it('replaces route on link click', async () => {
@@ -61,5 +71,17 @@ describe('Main', () => {
         await nextTick();
 
         expect(routerReplaceCallTimes).toBe(callTimesBeforeClick + 1);
+        wrapper.unmount();
+    });
+
+    it('updates the route when scrolling to the last section', async () => {
+        const wrapper = createWrapper();
+        await nextTick();
+        const beforeScroll = routerReplaceCallTimes;
+
+        await wrapper.trigger('scroll');
+
+        expect(routerReplaceCallTimes).toBeGreaterThan(beforeScroll);
+        wrapper.unmount();
     });
 });

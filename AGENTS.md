@@ -62,6 +62,8 @@ After code changes in `client/`, prefer this order:
 
 For documentation-only or workflow-only changes, run only the relevant checks.
 
+Run `npm run test:coverage` when adding conditional logic. The unit test command alone does not enforce CI coverage thresholds.
+
 After Vitest dependency updates, run `npm run test:coverage` after `npm ci`:
 unit tests alone do not verify that the hoisted Vitest can resolve its coverage plugin.
 After changing npm overrides, run `npm ci`, check overridden packages with
