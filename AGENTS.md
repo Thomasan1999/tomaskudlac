@@ -21,6 +21,8 @@ The primary active codebase is the frontend in `client/`.
 
 ## Common Commands
 
+Use the Node.js major version in `.nvmrc` before running `npm ci`. Check `node -v` in new worktrees because the shell can retain a different version.
+
 Run from the repository root:
 
 - `npm run format` - formats branch changes relative to `origin/master`, including local changes and untracked files
@@ -59,6 +61,8 @@ After code changes in `client/`, prefer this order:
 4. `npm run test:run` (and `npm run test:e2e` when routing or navigation changed)
 
 For documentation-only or workflow-only changes, run only the relevant checks.
+
+Run `npm run test:coverage` when adding conditional logic. The unit test command alone does not enforce CI coverage thresholds.
 
 After Vitest dependency updates, run `npm run test:coverage` after `npm ci`:
 unit tests alone do not verify that the hoisted Vitest can resolve its coverage plugin.
