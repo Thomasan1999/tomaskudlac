@@ -54,7 +54,14 @@
 
     const root = useTemplateRef('root');
 
-    const sectionElements = ref<Record<MainSectionName, HTMLDivElement>>({} as Record<MainSectionName, HTMLDivElement>);
+    const sectionElements = ref<Record<MainSectionName, HTMLElement>>({} as Record<MainSectionName, HTMLElement>);
+
+    const setSectionElement = (name: MainSectionName, target: Element | ComponentPublicInstance | null): void => {
+        const element = target instanceof Element ? target : target?.$el;
+        if (element instanceof HTMLElement) {
+            sectionElements.value[name] = element;
+        }
+    };
 
     const activeSection = computed(() => store.activeSection);
 
@@ -119,7 +126,7 @@
                 :is="components[sectionData.componentName]"
                 v-for="[sectionName, sectionData] in sections"
                 :key="sectionName"
-                :ref="(component: ComponentPublicInstance) => (sectionElements[sectionName] = component.$el)"
+                :ref="(target) => setSectionElement(sectionName, target)"
                 :name="sectionName"
             />
         </div>

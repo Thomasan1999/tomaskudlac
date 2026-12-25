@@ -21,6 +21,8 @@ The primary active codebase is the frontend in `client/`.
 
 ## Common Commands
 
+Use the Node.js major version in `.nvmrc` before running `npm ci`. Check `node -v` in new worktrees because the shell can retain a different version.
+
 Run from the repository root:
 
 - `npm run format` - formats branch changes relative to `origin/master`, including local changes and untracked files
