@@ -22,7 +22,7 @@
     const store = useStore();
 
     const onLinkClick = (linkName: MainSectionName): void => {
-        if (!linkName) {
+        if (!sectionElements.has(linkName)) {
             return;
         }
 
@@ -31,12 +31,15 @@
     };
 
     const onScroll = (): void => {
-        // The first section's threshold is always met at any scroll position, so findLast always matches.
-        store.activeSection = sections.value.findLast(([sectionName]) => {
-            const sectionElement = sectionElements.value[sectionName];
+        const currentSection = sections.value.findLast(([sectionName]) => {
+            const element = sectionElements.get(sectionName);
 
-            return root.value!.scrollTop >= sectionElement.offsetTop - window.innerHeight / 2;
-        })![0];
+            return element && root.value!.scrollTop >= element.offsetTop - window.innerHeight / 2;
+        });
+
+        if (currentSection) {
+            store.activeSection = currentSection[0];
+        }
     };
 
     const putSectionNameToUrl = (sectionName: MainSectionName): void => {
@@ -44,7 +47,12 @@
     };
 
     const scrollToSection = (sectionName: MainSectionName, behavior: ScrollBehavior = 'smooth'): void => {
-        const newTop = sectionElements.value[sectionName].offsetTop - navbarHeight.value;
+        const element = sectionElements.get(sectionName);
+        if (!element) {
+            return;
+        }
+
+        const newTop = element.offsetTop - navbarHeight.value;
 
         root.value!.scroll({ behavior, top: newTop });
         putSectionNameToUrl(sectionName);
@@ -54,12 +62,14 @@
 
     const root = useTemplateRef('root');
 
-    const sectionElements = ref<Record<MainSectionName, HTMLElement>>({} as Record<MainSectionName, HTMLElement>);
+    const sectionElements = new Map<MainSectionName, HTMLElement>();
 
     const setSectionElement = (name: MainSectionName, target: Element | ComponentPublicInstance | null): void => {
         const element = target instanceof Element ? target : target?.$el;
         if (element instanceof HTMLElement) {
-            sectionElements.value[name] = element;
+            sectionElements.set(name, element);
+        } else {
+            sectionElements.delete(name);
         }
     };
 
