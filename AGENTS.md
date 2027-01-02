@@ -16,6 +16,7 @@ The primary active codebase is the frontend in `client/`.
 - Prefer making changes inside `client/` unless the task is clearly repository-wide.
 - Keep edits small and aligned with the existing structure and naming.
 - Do not expose or recreate hidden backend implementation details.
+- Keep private PHP files under the ignored `server/` directory, outside the generated `server/public/` directory. Verify the frontend builds without them and check the Git index for staged PHP files.
 - Preserve existing formatting and linting conventions.
 - Write repository scripts in TypeScript (`.ts`), not JavaScript (`.js` or `.mjs`).
 
@@ -69,6 +70,10 @@ unit tests alone do not verify that the hoisted Vitest can resolve its coverage 
 After changing npm overrides, run `npm ci`, check overridden packages with
 `npm ls <package> --all`, and run `npm audit`. A lockfile-only install can retain
 stale entries, and an audit can pass when an expected package is missing.
+
+After changing the portfolio build plugin, check that the production build emits all three Markdown files alongside the PHP template. A successful build alone did not catch missing files when mutating the HTML hook's bundle. Use Rollup's `emitFile` for generated assets.
+
+After WebMCP changes, verify discovery and invocation in real Chrome with `--enable-features=WebMCP,WebMCPTesting`. Chrome 157 exposed `document.modelContext` while the mocked window and navigator registries were absent. Check that drafting fills an empty field without submitting.
 
 ## Git Notes
 

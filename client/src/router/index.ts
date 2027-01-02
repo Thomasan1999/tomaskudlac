@@ -1,3 +1,4 @@
+import { profilePage } from '@/store/profile';
 import { createRouter, createWebHistory, RouteLocationRaw } from 'vue-router';
 import useStore from '@/store';
 import { SiteLanguage } from '@/store/types';
@@ -42,6 +43,9 @@ router.beforeEach(async (to) => {
     store.language = language;
 
     store.locales = (await localeLoaders[language]()).default;
+
+    const profile = document.getElementById('portfolio-profile');
+    if (profile) profile.textContent = JSON.stringify(profilePage(language, store.locales.sections.projects));
 
     syncDocumentHead(to, { programmingLanguagesString: store.programmingLanguagesString });
 
