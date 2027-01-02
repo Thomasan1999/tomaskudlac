@@ -1,3 +1,4 @@
+import { portfolio } from './build/portfolio';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 import * as path from 'path';
@@ -10,8 +11,24 @@ export default defineConfig({
     },
     plugins: [
         vue(),
+        portfolio(),
         VitePWA({
             manifest: false,
+            // A single precached PHP response would show the wrong language on later visits.
+            workbox: {
+                navigateFallback: null,
+                globIgnores: ['**/*.html'],
+                runtimeCaching: [
+                    {
+                        urlPattern: ({ request, sameOrigin, url }) =>
+                            sameOrigin &&
+                            request.mode === 'navigate' &&
+                            ['/', '/en/', '/cz/', '/sk/'].includes(url.pathname),
+                        handler: 'NetworkFirst',
+                        options: { cacheName: 'portfolio-pages', expiration: { maxEntries: 8 } },
+                    },
+                ],
+            },
         }),
         tailwindcss(),
     ],

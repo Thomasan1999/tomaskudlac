@@ -1,11 +1,11 @@
-import { SiteLanguage } from '@/store/types';
-import { Locales } from '@/locales/types';
+import { SiteLanguage } from '../store/types';
+import type { Locales } from './types';
 
 export default {
     footer: {
         copyrightLinkTitle: 'Show explanation of what web cookies are',
         copyrightLinkText: 'cookies',
-        copyrightText: '© 2017 - 2026 All rights reserved. This site uses',
+        copyrightText: '© 2017 - 2027 All rights reserved. This site uses',
     },
     navbar: {
         hide: 'Hide navigation bar',

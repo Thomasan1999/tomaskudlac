@@ -1,5 +1,5 @@
-import { SiteLanguage } from '@/store/types';
-import { Locales } from '@/locales/types';
+import { SiteLanguage } from '../store/types';
+import type { Locales } from './types';
 
 export default {
     cookies: {
@@ -30,7 +30,7 @@ export default {
     footer: {
         copyrightLinkTitle: 'Zobraziť informácie o tom, čo sú cookies',
         copyrightLinkText: 'cookies',
-        copyrightText: '© 2017 - 2026 Všetky práva vyhradené. Táto stránka používa',
+        copyrightText: '© 2017 - 2027 Všetky práva vyhradené. Táto stránka používa',
     },
     navbar: {
         hide: 'Skryť menu',

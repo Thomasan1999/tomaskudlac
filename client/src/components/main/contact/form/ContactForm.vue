@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-    import { computed, useTemplateRef } from 'vue';
+    import { computed, useTemplateRef, onMounted, onUnmounted } from 'vue';
     import useStore from '@/store';
+    import { registerPortfolioTools } from './portfolioTools';
     import ContactFormField from '@/components/main/contact/form/ContactFormField.vue';
     import { createContactFormFields, resetContactFormFields } from '@/components/main/contact/form/contactFormFields';
     import type { ContactFormFieldData } from '@/components/main/contact/form/types';
@@ -61,6 +62,11 @@
     const fields = createContactFormFields();
 
     const root = useTemplateRef('root');
+    let dispose: (() => void) | undefined;
+    onMounted(() => {
+        dispose = registerPortfolioTools(store, fields, root.value!);
+    });
+    onUnmounted(() => dispose?.());
 
     const submitDisabled = computed(() => touched.value && !valid.value);
 

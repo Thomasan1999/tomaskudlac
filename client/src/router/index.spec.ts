@@ -21,6 +21,17 @@ vi.mock('@/router/routes', () => {
                 },
             },
             {
+                path: '/cz/',
+                component: {},
+                meta: {
+                    canonicalPath: '/cz/',
+                    description: 'Popis webu.',
+                    language: 'cz',
+                    ogLocale: 'cs_CZ',
+                    title: 'Web',
+                },
+            },
+            {
                 path: '/sk',
                 component: {},
                 meta: {
@@ -58,7 +69,7 @@ describe('router', () => {
             const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
 
             expect(document.title).toBe(title);
-            expect(document.documentElement.lang).toBe(language);
+            expect(document.documentElement.lang).toBe(route.path === '/cz/' ? 'cs' : language);
             expect(getMetaElement('description').content).toBe(description);
             expect(getLinkElement('manifest').href).toContain(language as string);
 

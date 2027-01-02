@@ -24,3 +24,14 @@ export interface ToastData {
 export interface Toast extends ToastData {
     id: number;
 }
+
+export type ProfileProjects = import('../locales/types').Locales['sections']['projects'];
+
+export interface ProfilePage {
+    '@context': string;
+    '@type': 'ProfilePage';
+    url: string;
+    inLanguage: string;
+    mainEntity: { '@type': 'Person'; name: string; telephone: string; knowsAbout: string[] };
+    hasPart: { '@type': 'CreativeWork'; name: string; url: string }[];
+}

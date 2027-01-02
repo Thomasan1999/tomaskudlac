@@ -1,6 +1,6 @@
 import { Locales, MainSectionName } from '@/locales/types';
 import { InitializingState, SiteLanguage, Toast, ToastData } from '@/store/types';
-import { ProgrammingLanguage } from '@/store/ProgrammingLanguage';
+import { createLanguages, birthDate } from '@/store/profile';
 import dayjs from 'dayjs';
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
@@ -15,70 +15,7 @@ const useStore = defineStore('main', () => {
     const language = ref(SiteLanguage.SK);
     const locales = ref<Locales>(null as unknown as Locales);
     const navbarHeight = ref(60);
-    const programmingLanguages = ref<ProgrammingLanguage[]>(
-        [
-            {
-                children: [
-                    {
-                        home: true,
-                        title: 'Vue.js',
-                    },
-                    {
-                        home: true,
-                        title: 'TypeScript',
-                    },
-                    {
-                        home: true,
-                        title: 'Node.js',
-                    },
-                ],
-                home: true,
-                title: 'JS',
-            },
-            {
-                an: true,
-                home: true,
-                title: 'HTML',
-            },
-            {
-                children: [
-                    {
-                        title: 'Stylus',
-                    },
-                    {
-                        title: 'SCSS',
-                    },
-                    {
-                        title: 'Less',
-                    },
-                ],
-                home: true,
-                title: 'CSS',
-            },
-            {
-                children: [
-                    {
-                        home: true,
-                        title: 'PostgreSQL',
-                    },
-                ],
-                title: 'SQL',
-            },
-            {
-                children: [
-                    {
-                        home: true,
-                        title: 'MongoDB',
-                    },
-                ],
-                title: 'NoSQL',
-            },
-            {
-                home: true,
-                title: 'PHP',
-            },
-        ].map((language) => new ProgrammingLanguage(language)),
-    );
+    const programmingLanguages = ref(createLanguages());
     const scrollbarWidth = ref(window.innerWidth > 1023 ? 17 : 0);
     /** Source of toast ids. Only ever incremented, so an id is never reused within a session. */
     const lastToastId = ref(0);
@@ -98,9 +35,6 @@ const useStore = defineStore('main', () => {
 
     /** Updates the current age. Fired on store initialization and birthday. */
     const updateAge = async (): Promise<void> => {
-        /** Birth date of Tomáš Kudláč. */
-        const birthDate: string = '1999-06-30T08:30:00+02:00';
-
         /** The current timestamp. */
         const now: dayjs.Dayjs = dayjs();
 

@@ -1,11 +1,11 @@
 <script lang="ts" setup>
+    import { phoneNumber } from '@/store/profile';
     import useStore from '@/store';
     import { computed } from 'vue';
     import LocalesTextParser from '@/components/locales-text-parser/LocalesTextParser.vue';
 
     const store = useStore();
 
-    const phoneNumber = '+420705958382';
     const formattedPhoneNumber = phoneNumber.replace(/^(\+\d{3})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4');
 
     const locales = computed(() => store.locales.sections.contact);

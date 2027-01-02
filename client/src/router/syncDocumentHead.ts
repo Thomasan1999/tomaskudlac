@@ -21,7 +21,7 @@ export default function syncDocumentHead(
 
     const description = parseTemplateVariables(to.meta.description, templateVariables);
 
-    document.documentElement.lang = language;
+    document.documentElement.lang = language === 'cz' ? 'cs' : language;
     document.title = title;
 
     getMetaElement('description').content = description;
