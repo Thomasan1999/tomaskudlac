@@ -36,8 +36,8 @@ describe('navigation', () => {
         return getUrlObject(page).hash;
     }
 
-    async function waitForHrefChange(previousHref: string): Promise<string> {
-        await page.waitForFunction((href) => window.location.href !== href, {}, previousHref);
+    async function waitForLanguagePath(path: string): Promise<string> {
+        await page.waitForFunction((expected) => window.location.pathname === expected, {}, path);
 
         return getUrlObject(page).href;
     }
@@ -87,11 +87,12 @@ describe('navigation', () => {
 
         await (await page.$(NAVBAR_LANG_CZ_SELECTOR))!.click();
 
-        const czHref = await waitForHrefChange(skHref);
+        const czHref = await waitForLanguagePath('/cz/');
+        expect(await page.evaluate(() => document.documentElement.lang)).toBe('cs');
 
         await (await page.$(NAVBAR_LANG_EN_SELECTOR))!.click();
 
-        const enHref = await waitForHrefChange(czHref);
+        const enHref = await waitForLanguagePath('/en/');
 
         expect(czHref).not.toBe(skHref);
         expect(enHref).not.toBe(czHref);

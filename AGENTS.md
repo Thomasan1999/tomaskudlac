@@ -17,6 +17,7 @@ The primary active codebase is the frontend in `client/`.
 - Keep edits small and aligned with the existing structure and naming.
 - Do not expose or recreate hidden backend implementation details.
 - Keep private PHP files under the ignored `server/` directory, outside the generated `server/public/` directory. Verify the frontend builds without them and check the Git index for staged PHP files.
+- Before running the build, check `server/public/` for manually placed PHP files and `.htaccess`. If present, use a temporary output directory because `--emptyOutDir` clears the build destination.
 - Preserve existing formatting and linting conventions.
 - Write repository scripts in TypeScript (`.ts`), not JavaScript (`.js` or `.mjs`).
 
@@ -71,7 +72,11 @@ After changing npm overrides, run `npm ci`, check overridden packages with
 `npm ls <package> --all`, and run `npm audit`. A lockfile-only install can retain
 stale entries, and an audit can pass when an expected package is missing.
 
+When testing server-side language selection, run the router with real locale files and PHP diagnostics enabled. Injecting a language directly into the template missed incorrect Czech routing and deprecation messages that prevented header delivery.
+
 After changing the portfolio build plugin, check that the production build emits all three Markdown files alongside the PHP template. A successful build alone did not catch missing files when mutating the HTML hook's bundle. Use Rollup's `emitFile` for generated assets.
+
+In language-switching browser tests, wait for the expected pathname before checking metadata. A hash change can update the URL while the previous language is still active.
 
 After WebMCP changes, verify discovery and invocation in real Chrome with `--enable-features=WebMCP,WebMCPTesting`. Chrome 157 exposed `document.modelContext` while the mocked window and navigator registries were absent. Check that drafting fills an empty field without submitting.
 
