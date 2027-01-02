@@ -78,6 +78,7 @@ After WebMCP changes, verify discovery and invocation in real Chrome with `--ena
 ## Git Notes
 
 - The default branch in this repository is `master`.
+- Push changes to a topic branch and open a pull request. GitHub protects `master` and requires status checks.
 - Commit messages are not checked locally. Commitlint runs in CI against the pull request title, so that is what has to be a valid conventional commit.
 - When updating dependencies, use `deps` as the commit scope.
 - When a change is AI-related, use `ai` as the commit scope.
